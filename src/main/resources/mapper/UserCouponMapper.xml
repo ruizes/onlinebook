@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.UserCouponDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.entity.UserCouponEntity">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="coupon_id" property="couponId"/>
+        <result column="receive_time" property="receiveTime"/>
+        <result column="use_time" property="useTime"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_id, coupon_id, receive_time, use_time, status
+    </sql>
+
+    <!-- 通用插入 -->
+    <insert id="insert" parameterType="com.entity.UserCouponEntity">
+        insert into user_coupon
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="couponId != null">coupon_id,</if>
+            <if test="receiveTime != null">receive_time,</if>
+            <if test="useTime != null">use_time,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="couponId != null">#{couponId},</if>
+            <if test="receiveTime != null">#{receiveTime},</if>
+            <if test="useTime != null">#{useTime},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <!-- 通用更新 -->
+    <update id="updateById" parameterType="com.entity.UserCouponEntity">
+        update user_coupon
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="couponId != null">coupon_id = #{couponId},</if>
+            <if test="receiveTime != null">receive_time = #{receiveTime},</if>
+            <if test="useTime != null">use_time = #{useTime},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 通用查询 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from user_coupon
+        where id = #{id}
+    </select>
+
+    <!-- 通用删除 -->
+    <delete id="deleteById">
+        delete from user_coupon
+        where id = #{id}
+    </delete>
+</mapper>
