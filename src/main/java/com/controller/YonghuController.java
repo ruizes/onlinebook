@@ -60,7 +60,7 @@ public class YonghuController {
 	@RequestMapping(value = "/login")
 	public R login(String username, String password, String captcha, HttpServletRequest request) {
 		YonghuEntity user = yonghuService.selectOne(new EntityWrapper<YonghuEntity>().eq("yonghuming", username));
-		if(user==null || !user.getMima().equals(password)) {
+		if(user==null || !user.getMima().equals(MD5Util.md5(password))) {
 			return R.error("账号或密码不正确");
 		}
 		
@@ -81,6 +81,7 @@ public class YonghuController {
 		}
 		Long uId = new Date().getTime();
 		yonghu.setId(uId);
+		yonghu.setMima(MD5Util.md5(yonghu.getMima()));
         yonghuService.insert(yonghu);
         return R.ok();
     }
@@ -115,7 +116,7 @@ public class YonghuController {
     	if(user==null) {
     		return R.error("账号不存在");
     	}
-        user.setMima("123456");
+        user.setMima(MD5Util.md5("123456"));
         yonghuService.updateById(user);
         return R.ok("密码已重置为：123456");
     }

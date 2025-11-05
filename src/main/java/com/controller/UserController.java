@@ -31,6 +31,7 @@ import com.utils.MPUtil;
 import com.utils.PageUtils;
 import com.utils.R;
 import com.utils.ValidatorUtils;
+import com.utils.MD5Util;
 
 /**
  * 登录相关
@@ -52,7 +53,7 @@ public class UserController{
 	@PostMapping(value = "/login")
 	public R login(String username, String password, String captcha, HttpServletRequest request) {
 		UserEntity user = userService.selectOne(new EntityWrapper<UserEntity>().eq("username", username));
-		if(user==null || !user.getPassword().equals(password)) {
+		if(user==null || !user.getPassword().equals(MD5Util.md5(password))) {
 			return R.error("账号或密码不正确");
 		}
 		String token = tokenService.generateToken(user.getId(),username, "users", user.getRole());
@@ -69,6 +70,7 @@ public class UserController{
     	if(userService.selectOne(new EntityWrapper<UserEntity>().eq("username", user.getUsername())) !=null) {
     		return R.error("用户已存在");
     	}
+    	user.setPassword(MD5Util.md5(user.getPassword()));
         userService.insert(user);
         return R.ok();
     }
@@ -92,7 +94,7 @@ public class UserController{
     	if(user==null) {
     		return R.error("账号不存在");
     	}
-    	user.setPassword("123456");
+    	user.setPassword(MD5Util.md5("123456"));
         userService.update(user,null);
         return R.ok("密码已重置为：123456");
     }

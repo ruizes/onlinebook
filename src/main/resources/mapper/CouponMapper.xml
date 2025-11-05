@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.CouponDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.entity.CouponEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="type" property="type"/>
+        <result column="amount" property="amount"/>
+        <result column="discount" property="discount"/>
+        <result column="min_amount" property="minAmount"/>
+        <result column="stock" property="stock"/>
+        <result column="limit_per_user" property="limitPerUser"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, type, amount, discount, min_amount, stock, limit_per_user, start_time, end_time, create_time
+    </sql>
+
+    <!-- 通用插入 -->
+    <insert id="insert" parameterType="com.entity.CouponEntity">
+        insert into coupon
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="type != null">type,</if>
+            <if test="amount != null">amount,</if>
+            <if test="discount != null">discount,</if>
+            <if test="minAmount != null">min_amount,</if>
+            <if test="stock != null">stock,</if>
+            <if test="limitPerUser != null">limit_per_user,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="type != null">#{type},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="discount != null">#{discount},</if>
+            <if test="minAmount != null">#{minAmount},</if>
+            <if test="stock != null">#{stock},</if>
+            <if test="limitPerUser != null">#{limitPerUser},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <!-- 通用更新 -->
+    <update id="updateById" parameterType="com.entity.CouponEntity">
+        update coupon
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="discount != null">discount = #{discount},</if>
+            <if test="minAmount != null">min_amount = #{minAmount},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="limitPerUser != null">limit_per_user = #{limitPerUser},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 通用查询 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/>
+        from coupon
+        where id = #{id}
+    </select>
+
+    <!-- 通用删除 -->
+    <delete id="deleteById">
+        delete from coupon
+        where id = #{id}
+    </delete>
+</mapper>
